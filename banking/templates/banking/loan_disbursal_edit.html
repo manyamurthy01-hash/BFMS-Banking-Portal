@@ -1,0 +1,478 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Loan Disbursal | BFMS</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: #f7f5f0;
+            color: #263747;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .topbar {
+            background: #142c43;
+            color: white;
+            padding: 15px 4%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .brand {
+            color: white;
+            text-decoration: none;
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .nav {
+            display: flex;
+            gap: 27px;
+            align-items: center;
+        }
+
+        .nav a {
+            color: #e4eaf0;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .nav a:hover { color: white; }
+
+        .container {
+            width: 94%;
+            max-width: 1300px;
+            margin: 25px auto;
+        }
+
+        .page-header { margin-bottom: 17px; }
+
+        .page-header h1 {
+            font-family: 'Playfair Display', serif;
+            color: #142c43;
+            font-size: 31px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .page-header p {
+            color: #71808c;
+            font-size: 13px;
+        }
+
+        .card {
+            background: #ffffff;
+            border: 1px solid #e8e5de;
+            border-radius: 11px;
+            padding: 19px 22px;
+            margin-bottom: 15px;
+            box-shadow: 0 3px 12px rgba(20, 44, 67, .035);
+        }
+
+        .card h2 {
+            font-family: 'Playfair Display', serif;
+            color: #142c43;
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 13px;
+        }
+
+        .details {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .detail-item {
+            background: #f7f8f8;
+            border: 1px solid #edf0f1;
+            border-radius: 7px;
+            padding: 11px 13px;
+        }
+
+        .detail-item label {
+            display: block;
+            color: #84909a;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .4px;
+            margin-bottom: 5px;
+        }
+
+        .detail-item strong {
+            color: #263747;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .workflow-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .workflow-item {
+            border: 1px solid #e9edef;
+            border-radius: 7px;
+            padding: 11px 12px;
+            background: #fafbfb;
+        }
+
+        .workflow-item strong {
+            display: block;
+            color: #34495a;
+            font-size: 12px;
+            margin-bottom: 7px;
+        }
+
+        .workflow-status {
+            display: inline-block;
+            padding: 4px 9px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .workflow-complete {
+            color: #34734c;
+            background: #e7f3eb;
+        }
+
+        .workflow-pending {
+            color: #a46c20;
+            background: #fff3df;
+        }
+
+        .eligibility {
+            margin-top: 12px;
+            padding: 10px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .eligible {
+            background: #eaf4ec;
+            color: #34734c;
+        }
+
+        .not-eligible {
+            background: #fff3df;
+            color: #94651e;
+        }
+
+        .eligibility ul { margin: 5px 0 0 18px; }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group.full { grid-column: 1 / -1; }
+
+        .form-group label {
+            color: #526373;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #dce2e6;
+            border-radius: 6px;
+            background: #ffffff;
+            color: #263747;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            outline: none;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #607f99;
+            box-shadow: 0 0 0 2px rgba(96, 127, 153, .12);
+        }
+
+        textarea {
+            min-height: 85px;
+            resize: vertical;
+        }
+
+        .error {
+            background: #fbe9e7;
+            color: #a94442;
+            border-radius: 6px;
+            padding: 10px 12px;
+            font-size: 12px;
+            margin-bottom: 13px;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 17px;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 5px;
+            padding: 10px 19px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: #142c43;
+            color: white;
+        }
+
+        .btn-primary:hover { background: #244967; }
+
+        .btn-secondary {
+            background: #edf0f2;
+            color: #526373;
+        }
+
+        .btn-secondary:hover { background: #e1e6e9; }
+
+        .note {
+            color: #7b8791;
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        footer {
+            text-align: center;
+            padding: 13px;
+            color: #89939c;
+            font-size: 11px;
+        }
+
+        @media (max-width: 850px) {
+            .workflow-grid { grid-template-columns: repeat(2, 1fr); }
+            .details { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 600px) {
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+                padding: 14px 5%;
+            }
+
+            .nav {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .container {
+                width: 94%;
+                margin: 20px auto;
+            }
+
+            .page-header h1 { font-size: 27px; }
+
+            .details, .workflow-grid, .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full { grid-column: auto; }
+
+            .card { padding: 15px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="topbar">
+    <a href="{% url 'home' %}" class="brand">BFMS</a>
+
+    <nav class="nav">
+        <a href="{% url 'home' %}">Overview</a>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'loan_disbursal' %}">Dashboard</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <section class="page-header">
+        <h1>Update Loan Disbursal</h1>
+        <p>Review department progress and manage the loan disbursal record.</p>
+    </section>
+
+    <section class="card">
+        <h2>Loan Application Details</h2>
+
+        <div class="details">
+            <div class="detail-item">
+                <label>Application ID</label>
+                <strong>{{ application.application_id }}</strong>
+            </div>
+
+            <div class="detail-item">
+                <label>Customer Name</label>
+                <strong>{{ application.customer.full_name }}</strong>
+            </div>
+
+            <div class="detail-item">
+                <label>Loan Type</label>
+                <strong>{{ application.get_loan_type_display }}</strong>
+            </div>
+
+            <div class="detail-item">
+                <label>Loan Amount</label>
+                <strong>₹{{ application.loan_amount|floatformat:2 }}</strong>
+            </div>
+
+            <div class="detail-item">
+                <label>Risk Level</label>
+                <strong>{{ application.get_risk_level_display }}</strong>
+            </div>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>Department Workflow</h2>
+
+        <div class="workflow-grid">
+            {% for check in workflow_checks %}
+            <div class="workflow-item">
+                <strong>{{ check.label }}</strong>
+
+                {% if check.complete %}
+                    <span class="workflow-status workflow-complete">
+                        {{ check.status }}
+                    </span>
+                {% else %}
+                    <span class="workflow-status workflow-pending">
+                        {{ check.status }}
+                    </span>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+
+        {% if is_eligible %}
+            <div class="eligibility eligible">
+                All required department checks are complete. This application is eligible for disbursal processing.
+            </div>
+        {% else %}
+            <div class="eligibility not-eligible">
+                This application is not yet eligible for disbursal.
+
+                {% if disbursal_blockers %}
+                    <ul>
+                        {% for blocker in disbursal_blockers %}
+                            <li>{{ blocker }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+        {% endif %}
+    </section>
+
+    <section class="card">
+        <h2>Update Disbursal Record</h2>
+
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="decision">Loan Decision</label>
+
+                    <select name="decision" id="decision">
+                        <option value="Pending" {% if record.decision == 'Pending' %}selected{% endif %}>
+                            Pending
+                        </option>
+
+                        <option value="Approved" {% if record.decision == 'Approved' %}selected{% endif %}>
+                            Approved
+                        </option>
+
+                        <option value="Rejected" {% if record.decision == 'Rejected' %}selected{% endif %}>
+                            Rejected
+                        </option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="disbursal_status">Disbursal Status</label>
+
+                    <select name="disbursal_status" id="disbursal_status">
+                        <option value="Not Ready" {% if record.disbursal_status == 'Not Ready' %}selected{% endif %}>
+                            Not Ready
+                        </option>
+
+                        <option value="Ready" {% if record.disbursal_status == 'Ready' %}selected{% endif %}>
+                            Ready
+                        </option>
+
+                        <option value="Disbursed" {% if record.disbursal_status == 'Disbursed' %}selected{% endif %}>
+                            Disbursed
+                        </option>
+                    </select>
+                </div>
+
+                <div class="form-group full">
+                    <label for="notes">Disbursal Notes</label>
+                    <textarea name="notes" id="notes" placeholder="Enter any relevant disbursal notes...">{{ record.notes }}</textarea>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+                <a href="{% url 'loan_disbursal' %}" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </section>
+
+    <section class="card">
+        <p class="note">
+            Academic Demonstration: This portal records loan decisions and disbursal status for project purposes. It does not perform actual money transfers or provide real financial approval.
+        </p>
+    </section>
+
+</main>
+
+<footer>
+    Banking &amp; Financial Management System · BFMS
+</footer>
+
+</body>
+</html>

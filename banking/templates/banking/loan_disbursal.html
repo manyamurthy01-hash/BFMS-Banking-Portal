@@ -1,0 +1,356 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan Disbursal | BFMS</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background: #f7f5f0;
+            color: #263747;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .topbar {
+            background: #142c43;
+            color: white;
+            padding: 15px 4%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .brand {
+            color: white;
+            text-decoration: none;
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .nav {
+            display: flex;
+            gap: 27px;
+            align-items: center;
+        }
+
+        .nav a {
+            color: #e4eaf0;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            transition: color .2s;
+        }
+
+        .nav a:hover { color: #ffffff; }
+
+        .container {
+            width: 94%;
+            max-width: 1500px;
+            margin: 25px auto;
+        }
+
+        .page-header { margin-bottom: 17px; }
+
+        .page-header h1 {
+            font-family: 'Playfair Display', serif;
+            color: #142c43;
+            font-size: 31px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .page-header p {
+            color: #71808c;
+            font-size: 13px;
+        }
+
+        .card {
+            background: #ffffff;
+            border: 1px solid #e8e5de;
+            border-radius: 11px;
+            padding: 19px 21px;
+            margin-bottom: 15px;
+            box-shadow: 0 3px 12px rgba(20, 44, 67, .035);
+        }
+
+        .card-heading { margin-bottom: 13px; }
+
+        .card-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 21px;
+            font-weight: 600;
+            color: #142c43;
+            margin-bottom: 3px;
+        }
+
+        .card-heading p {
+            color: #7b8791;
+            font-size: 12px;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 1150px;
+            border-collapse: collapse;
+        }
+
+        thead { background: #f3f5f6; }
+
+        th {
+            color: #526373;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .4px;
+            text-align: left;
+            padding: 12px 10px;
+            white-space: nowrap;
+            border-bottom: 1px solid #e7ebee;
+        }
+
+        td {
+            color: #465563;
+            font-size: 12px;
+            padding: 13px 10px;
+            border-bottom: 1px solid #edf0f1;
+            white-space: nowrap;
+        }
+
+        tbody tr:hover { background: #fafbfb; }
+
+        .application-id {
+            color: #142c43;
+            font-weight: 700;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .complete, .approved {
+            background: #e7f3eb;
+            color: #34734c;
+        }
+
+        .pending {
+            background: #fff3df;
+            color: #a46c20;
+        }
+
+        .rejected {
+            background: #fbe9e7;
+            color: #a94442;
+        }
+
+        .neutral {
+            background: #edf0f3;
+            color: #5e6b77;
+        }
+
+        .update-btn {
+            display: inline-block;
+            padding: 7px 13px;
+            border-radius: 5px;
+            background: #142c43;
+            color: white;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 600;
+            transition: background .2s;
+        }
+
+        .update-btn:hover { background: #244967; }
+
+        .empty {
+            text-align: center;
+            color: #87929b;
+            padding: 25px;
+        }
+
+        .workflow-card {
+            padding: 14px 20px;
+            margin-bottom: 13px;
+        }
+
+        .workflow-card .card-heading { margin-bottom: 7px; }
+
+        .workflow-card .card-heading h2 {
+            font-size: 19px;
+            margin-bottom: 2px;
+        }
+
+        .workflow-lines {
+            color: #667581;
+            font-size: 12px;
+            line-height: 1.65;
+        }
+
+        .workflow-lines p { margin: 0; }
+
+        footer {
+            text-align: center;
+            padding: 13px;
+            color: #89939c;
+            font-size: 11px;
+        }
+
+        @media (max-width: 700px) {
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+                padding: 14px 5%;
+            }
+
+            .nav {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .container {
+                width: 94%;
+                margin: 20px auto;
+            }
+
+            .page-header h1 { font-size: 27px; }
+
+            .card { padding: 15px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="topbar">
+    <a href="{% url 'home' %}" class="brand">BFMS</a>
+
+    <nav class="nav">
+        <a href="{% url 'home' %}">Overview</a>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <section class="page-header">
+        <h1>Loan Disbursal</h1>
+        <p>Track loan decisions and monitor approvals across departments.</p>
+    </section>
+
+    <section class="card">
+        <div class="card-heading">
+            <h2>Loan Application Records</h2>
+            <p>Review application progress, loan decisions and disbursal status.</p>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Application ID</th>
+                        <th>Customer</th>
+                        <th>Loan Type</th>
+                        <th>Loan Amount</th>
+                        <th>Risk Level</th>
+                        <th>Workflow Status</th>
+                        <th>Loan Decision</th>
+                        <th>Disbursal Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for application in applications %}
+                    <tr>
+                        <td class="application-id">
+                            {{ application.application_id }}
+                        </td>
+
+                        <td>{{ application.customer.full_name }}</td>
+
+                        <td>{{ application.get_loan_type_display }}</td>
+
+                        <td>₹{{ application.loan_amount|floatformat:2 }}</td>
+
+                        <td>{{ application.get_risk_level_display }}</td>
+
+                        <td>
+                            {% if application.is_eligible_for_disbursal %}
+                                <span class="status complete">All Checks Complete</span>
+                            {% else %}
+                                <span class="status pending">Requirements Pending</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if application.disbursal_record.decision == 'Approved' %}
+                                <span class="status approved">Approved</span>
+                            {% elif application.disbursal_record.decision == 'Rejected' %}
+                                <span class="status rejected">Rejected</span>
+                            {% else %}
+                                <span class="status neutral">Pending Decision</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {{ application.disbursal_record.get_disbursal_status_display }}
+                        </td>
+
+                        <td>
+                            <a href="{% url 'loan_disbursal_edit' application.pk %}" class="update-btn">
+                                Update
+                            </a>
+                        </td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="9" class="empty">
+                            No loan applications are available yet.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="card workflow-card">
+        <div class="card-heading">
+            <h2>Disbursal Workflow</h2>
+        </div>
+
+        <div class="workflow-lines">
+            <p>Loan disbursal depends on successful Credit Risk assessment, Risk Review, KYC verification and Document Review.</p>
+            <p>Use the Update option to review workflow checks and manage the loan decision and disbursal status.</p>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    Banking &amp; Financial Management System · BFMS
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,305 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Customer | BFMS</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: 'DM Sans', sans-serif;
+            background: #f7f5f0;
+            color: #293b4c;
+        }
+
+        .topbar {
+            min-height: 70px;
+            background: #142c43;
+            padding: 0 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            font-family: 'Playfair Display', serif;
+            color: white;
+            font-size: 23px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 27px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: #e5ebf0;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .nav-links a:hover { color: white; }
+
+        .page {
+            width: calc(100% - 80px);
+            max-width: 1450px;
+            margin: 25px auto;
+            padding: 0;
+        }
+
+        .container {
+            background: white;
+            min-height: calc(100vh - 120px);
+            padding: 42px 48px;
+            border: 1px solid #e9e7e1;
+            border-radius: 10px;
+            box-shadow: 0 5px 22px rgba(20, 44, 67, 0.05);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            margin-bottom: 30px;
+            border-bottom: 1px solid #e8e7e2;
+            padding-bottom: 22px;
+        }
+
+        h1 {
+            margin: 0 0 10px;
+            font-family: 'Playfair Display', serif;
+            font-size: 29px;
+            font-weight: 600;
+            color: #142c43;
+        }
+
+        .subtitle {
+            margin: 0;
+            color: #687785;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            column-gap: 38px;
+            row-gap: 27px;
+        }
+
+        .form-group {
+            min-width: 0;
+            margin-bottom: 0;
+        }
+
+        label {
+            display: block;
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #293b4c;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 15px 17px;
+            border: 1px solid #d9dfdf;
+            border-radius: 6px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 16px;
+            background: white;
+            color: #293b4c;
+        }
+
+        input, select {
+            height: 58px;
+        }
+
+        textarea {
+            min-height: 58px;
+            max-height: 90px;
+            resize: vertical;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #345e7b;
+            box-shadow: 0 0 0 3px rgba(52, 94, 123, 0.10);
+        }
+
+        .help-text {
+            display: block;
+            margin-top: 7px;
+            font-size: 13px;
+            color: #788590;
+            line-height: 1.5;
+        }
+
+        .error {
+            color: #bd3434;
+            font-size: 13px;
+            margin-top: 7px;
+        }
+
+        .messages {
+            background: #fff3f1;
+            border: 1px solid #f0d0ca;
+            color: #a52d2d;
+            padding: 13px 16px;
+            border-radius: 6px;
+            margin-bottom: 22px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .actions {
+            display: flex;
+            gap: 15px;
+            margin-top: auto;
+            padding-top: 30px;
+            border-top: 1px solid #e8e7e2;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 15px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            text-align: center;
+            transition: background 0.2s ease;
+        }
+
+        .save-button {
+            background: #142c43;
+            color: white;
+        }
+
+        .save-button:hover { background: #345e7b; }
+
+        .cancel-button {
+            background: #eef0ef;
+            color: #455563;
+        }
+
+        .cancel-button:hover { background: #e1e5e3; }
+
+        @media (max-width: 750px) {
+            .topbar { padding: 17px 5%; }
+            .nav-links { gap: 15px; }
+
+            .page {
+                width: calc(100% - 30px);
+                margin: 25px auto;
+            }
+
+            .container {
+                min-height: auto;
+                padding: 25px;
+            }
+
+            h1 { font-size: 25px; }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                row-gap: 19px;
+            }
+
+            .actions {
+                flex-direction: column;
+                margin-top: 25px;
+            }
+
+            .button { width: 100%; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="topbar">
+    <a href="{% url 'home' %}" class="brand">BFMS</a>
+
+    <nav class="nav-links">
+        <a href="{% url 'home' %}">Overview</a>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'accounts' %}">Dashboard</a>
+    </nav>
+</header>
+
+<main class="page">
+
+    <div class="container">
+
+        <div class="header">
+            <h1>Add Customer</h1>
+            <p class="subtitle">
+                Enter the customer details to create a new customer record.
+            </p>
+        </div>
+
+        {% if form.non_field_errors %}
+            <div class="messages">
+                {% for error in form.non_field_errors %}
+                    <div>{{ error }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="form-grid">
+                {% for field in form %}
+                    <div class="form-group">
+                        <label for="{{ field.id_for_label }}">
+                            {{ field.label }}
+                        </label>
+
+                        {{ field }}
+
+                        {% if field.help_text %}
+                            <span class="help-text">{{ field.help_text }}</span>
+                        {% endif %}
+
+                        {% for error in field.errors %}
+                            <div class="error">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                {% endfor %}
+            </div>
+
+            <div class="actions">
+                <button type="submit" class="button save-button">
+                    Save Customer
+                </button>
+
+                <a href="{% url 'customer_list' %}" class="button cancel-button">
+                    Cancel
+                </a>
+            </div>
+        </form>
+
+    </div>
+
+</main>
+
+</body>
+</html>

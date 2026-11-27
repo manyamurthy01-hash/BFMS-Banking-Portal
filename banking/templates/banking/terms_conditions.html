@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms &amp; Conditions | BFMS</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: #f7f5f0;
+            color: #293b4c;
+            font-family: "DM Sans", Arial, sans-serif;
+        }
+
+        header {
+            background: #142c43;
+            color: white;
+            padding: 19px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .brand {
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .brand span { color: #e0c58f; }
+
+        nav {
+            display: flex;
+            gap: 23px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #e3e9ee;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        nav a:hover { color: #e0c58f; }
+
+        .container {
+            max-width: 950px;
+            margin: 42px auto;
+            padding: 0 20px;
+        }
+
+        .document {
+            background: white;
+            border: 1px solid #e9e6df;
+            border-radius: 9px;
+            padding: 42px 48px;
+            box-shadow: 0 8px 25px #142c4308;
+        }
+
+        .eyebrow {
+            color: #a17a42;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        h1 {
+            font-family: "Playfair Display", Georgia, serif;
+            color: #142c43;
+            font-size: 36px;
+            margin: 12px 0;
+        }
+
+        .intro {
+            color: #71808d;
+            font-size: 15px;
+            line-height: 1.8;
+            border-bottom: 1px solid #e9e6df;
+            padding-bottom: 24px;
+        }
+
+        h2 {
+            font-family: "Playfair Display", Georgia, serif;
+            color: #142c43;
+            font-size: 22px;
+            margin: 27px 0 9px;
+        }
+
+        p, li {
+            font-size: 14px;
+            line-height: 1.9;
+            color: #586878;
+        }
+
+        ul { padding-left: 23px; }
+
+        .notice {
+            background: #f7f5f0;
+            border-left: 3px solid #c6a36b;
+            padding: 15px 18px;
+            margin-top: 28px;
+            font-size: 13px;
+            line-height: 1.8;
+            color: #526272;
+        }
+
+        footer {
+            text-align: center;
+            padding: 22px;
+            color: #82909d;
+            font-size: 12px;
+        }
+
+        footer a {
+            color: #345e7b;
+            text-decoration: none;
+            margin: 0 9px;
+        }
+
+        @media(max-width: 600px) {
+            header { align-items: flex-start; flex-direction: column; }
+            nav { gap: 15px; }
+            .document { padding: 27px 22px; }
+            h1 { font-size: 30px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">BF<span>MS</span></div>
+    <nav>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'customer_dashboard' %}">Dashboard</a>
+        <a href="{% url 'privacy_policy' %}">Privacy Policy</a>
+    </nav>
+</header>
+
+<main class="container">
+    <article class="document">
+
+        <div class="eyebrow">PORTAL GUIDELINES</div>
+        <h1>Terms &amp; Conditions</h1>
+
+        <p class="intro">
+            These terms describe the basic conditions for using the
+            BFMS Banking &amp; Financial Management System portal.
+            By accessing the demonstration system, users agree to
+            follow these guidelines.
+        </p>
+
+        <h2>1. Purpose of the Portal</h2>
+        <p>
+            BFMS is designed to demonstrate banking operations such as
+            customer account management, loan applications, credit risk
+            assessment, compliance verification and loan disbursal.
+        </p>
+
+        <h2>2. User Responsibilities</h2>
+        <ul>
+            <li>Provide accurate information when using the portal.</li>
+            <li>Keep login credentials private and secure.</li>
+            <li>Do not access another customer's account without permission.</li>
+            <li>Do not misuse or attempt to disrupt the system.</li>
+            <li>Sign out after completing portal activities.</li>
+        </ul>
+
+        <h2>3. Loan Applications</h2>
+        <p>
+            Customers may submit loan applications through the Customer
+            Portal. Applications may also be entered by authorised staff
+            on behalf of customers. Submitted applications are subject
+            to review and verification.
+        </p>
+
+        <h2>4. Loan Approval</h2>
+        <p>
+            Submitting an application does not guarantee approval.
+            Loan decisions depend on the assessment and verification
+            process carried out by the staff workflow. Applications
+            may be pending, processing, approved or rejected.
+        </p>
+
+        <h2>5. Customer Information</h2>
+        <p>
+            Users must ensure that the details submitted are correct
+            and complete. Inaccurate or incomplete information may
+            affect application processing.
+        </p>
+
+        <h2>6. System Availability</h2>
+        <p>
+            The portal is an academic demonstration project. It may
+            be modified, unavailable or subject to limitations during
+            development and presentation.
+        </p>
+
+        <h2>7. Responsible Use</h2>
+        <p>
+            Users must not use the portal for unlawful activities,
+            unauthorised access, fraudulent submissions or activities
+            that could compromise system information.
+        </p>
+
+        <h2>8. Changes to These Terms</h2>
+        <p>
+            These terms may be updated when the project functionality
+            or demonstration requirements change.
+        </p>
+
+        <div class="notice">
+            <strong>Important:</strong>
+            BFMS is an academic software project and is not a real bank,
+            lender or financial institution. It does not provide actual
+            loans, banking transactions or financial services.
+        </div>
+
+    </article>
+</main>
+
+<footer>
+    © 2026 BFMS · Banking &amp; Financial Management System
+    <br><br>
+    <a href="{% url 'privacy_policy' %}">Privacy Policy</a>
+    <a href="{% url 'terms_conditions' %}">Terms &amp; Conditions</a>
+</footer>
+
+</body>
+</html>

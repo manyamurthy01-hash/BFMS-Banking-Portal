@@ -1,0 +1,291 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Risk Reviews | BFMS</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: 'DM Sans', sans-serif;
+            background: #f7f5f0;
+            color: #293b4c;
+        }
+
+        .topbar {
+            min-height: 70px;
+            background: #142c43;
+            padding: 0 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            font-family: 'Playfair Display', serif;
+            color: #ffffff;
+            font-size: 23px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 27px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: #e5ebf0;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover { color: #ffffff; }
+
+        .container {
+            max-width: 1350px;
+            margin: 38px auto;
+            padding: 0 25px;
+        }
+
+        .header {
+            background: #142c43;
+            color: #ffffff;
+            padding: 27px 30px;
+            border-radius: 9px;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 600;
+            margin: 0 0 9px;
+        }
+
+        .header p {
+            margin: 0;
+            color: #dce5eb;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .table-container {
+            background: #ffffff;
+            padding: 22px;
+            border: 1px solid #e9e7e1;
+            border-radius: 9px;
+            overflow-x: auto;
+            box-shadow: 0 4px 18px rgba(20, 44, 67, 0.04);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1050px;
+        }
+
+        th, td {
+            padding: 15px 13px;
+            text-align: left;
+            border-bottom: 1px solid #e9eceb;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        th {
+            background: #f1f3f2;
+            color: #142c43;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        td {
+            color: #455563;
+            font-weight: 500;
+        }
+
+        tbody tr:hover { background: #fafaf8; }
+
+        .status {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .pending { background: #fff2d9; color: #94631b; }
+        .completed { background: #e4f1e9; color: #356b4a; }
+        .attention { background: #fbe9e6; color: #a34b40; }
+
+        .button {
+            display: inline-block;
+            background: #142c43;
+            color: #ffffff;
+            padding: 9px 14px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+            transition: background 0.2s ease;
+        }
+
+        .button:hover { background: #345e7b; }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #788590;
+            font-size: 13px;
+        }
+
+        .notes {
+            max-width: 220px;
+            overflow-wrap: anywhere;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 600px) {
+            .topbar { padding: 17px 5%; }
+            .nav-links { gap: 15px; }
+
+            .container {
+                margin: 25px auto;
+                padding: 0 15px;
+            }
+
+            .header { padding: 23px; }
+            .header h1 { font-size: 25px; }
+            .table-container { padding: 12px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="topbar">
+    <a href="{% url 'home' %}" class="brand">BFMS</a>
+
+    <nav class="nav-links">
+        <a href="{% url 'home' %}">Overview</a>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'credit_risk' %}">Dashboard</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <div class="header">
+        <h1>Risk Reviews</h1>
+        <p>
+            Review application outcomes, set review priorities,
+            and record staff observations.
+        </p>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Application ID</th>
+                    <th>Customer</th>
+                    <th>Risk Level</th>
+                    <th>Review Priority</th>
+                    <th>Review Outcome</th>
+                    <th>Review Notes</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for application in applications %}
+                <tr>
+                    <td>{{ application.application_id }}</td>
+                    <td>{{ application.customer.full_name }}</td>
+                    <td>{{ application.get_risk_level_display }}</td>
+
+                    {% if application.risk_review %}
+                        <td>
+                            {{ application.risk_review.get_review_priority_display }}
+                        </td>
+
+                        <td>
+                            {% if application.risk_review.review_outcome == 'Accepted' %}
+                                <span class="status completed">
+                                    Review Completed
+                                </span>
+                            {% elif application.risk_review.review_outcome == 'Escalated' %}
+                                <span class="status attention">
+                                    Escalated
+                                </span>
+                            {% else %}
+                                <span class="status pending">
+                                    {{ application.risk_review.get_review_outcome_display }}
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <td class="notes">
+                            {% if application.risk_review.review_notes %}
+                                {{ application.risk_review.review_notes }}
+                            {% else %}
+                                No notes added
+                            {% endif %}
+                        </td>
+                    {% else %}
+                        <td>Not assigned</td>
+                        <td>
+                            <span class="status pending">
+                                Not Reviewed
+                            </span>
+                        </td>
+                        <td>No notes added</td>
+                    {% endif %}
+
+                    <td>
+                        <a class="button"
+                           href="{% url 'risk_review_edit' application.id %}">
+                            {% if application.risk_review %}
+                                Edit Review
+                            {% else %}
+                                Add Review
+                            {% endif %}
+                        </a>
+                    </td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="7" class="empty">
+                        No loan applications available.
+                        Add a loan application before starting a review.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>

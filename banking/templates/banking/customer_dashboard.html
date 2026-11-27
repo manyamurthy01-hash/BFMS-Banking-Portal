@@ -1,0 +1,355 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Dashboard | BFMS</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f4f6f9;
+            color: #253247;
+        }
+
+        header {
+            background: #14243a;
+            color: white;
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        header h2 {
+            margin: 0;
+            font-size: 19px;
+            letter-spacing: .5px;
+        }
+
+        .logout button {
+            background: transparent;
+            border: 1px solid #aeb9c8;
+            color: white;
+            padding: 9px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        main {
+            max-width: 1150px;
+            margin: 35px auto;
+            padding: 0 22px;
+        }
+
+        .welcome {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 28px;
+        }
+
+        .welcome h1 {
+            margin: 0 0 7px;
+            color: #14243a;
+            font-size: 28px;
+        }
+
+        .welcome p {
+            margin: 0;
+            color: #748094;
+        }
+
+        .apply-btn {
+            display: inline-block;
+            background: #a27b3f;
+            color: white;
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .apply-btn:hover {
+            background: #89652f;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .summary-card {
+            background: white;
+            padding: 22px;
+            border-radius: 9px;
+            border: 1px solid #e8ebf0;
+        }
+
+        .summary-card span {
+            color: #788395;
+            font-size: 13px;
+        }
+
+        .summary-card h2 {
+            margin: 10px 0 0;
+            color: #14243a;
+            font-size: 25px;
+        }
+
+        .section {
+            background: white;
+            padding: 25px;
+            border-radius: 9px;
+            border: 1px solid #e8ebf0;
+            margin-bottom: 24px;
+        }
+
+        .section h2 {
+            margin: 0 0 20px;
+            color: #14243a;
+            font-size: 19px;
+        }
+
+        .status-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .status-item {
+            background: #f7f8fa;
+            padding: 17px;
+            border-radius: 7px;
+        }
+
+        .status-item span {
+            display: block;
+            color: #788395;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .status-item strong {
+            color: #253247;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 700px;
+        }
+
+        th, td {
+            padding: 14px 12px;
+            border-bottom: 1px solid #edf0f4;
+            text-align: left;
+            font-size: 13px;
+        }
+
+        th {
+            color: #667286;
+            background: #f7f8fa;
+            font-weight: 600;
+        }
+
+        td {
+            color: #35445a;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            background: #fff2d8;
+            color: #8a641e;
+        }
+
+        .approved {
+            background: #e4f5eb;
+            color: #267346;
+        }
+
+        .rejected {
+            background: #fde8e7;
+            color: #a52a2a;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 35px 15px;
+            color: #788395;
+        }
+
+        .empty a {
+            display: inline-block;
+            margin-top: 12px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #8993a2;
+            font-size: 12px;
+        }
+
+        @media (max-width: 700px) {
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .status-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>BFMS | Customer Portal</h2>
+
+    <form method="POST" action="{% url 'customer_logout' %}" class="logout">
+        {% csrf_token %}
+        <button type="submit">Sign Out</button>
+    </form>
+</header>
+
+<main>
+
+    <div class="welcome">
+        <div>
+            <h1>Welcome, {{ customer.full_name }}</h1>
+            <p>Customer ID: {{ customer.customer_id }}</p>
+        </div>
+
+        <a href="{% url 'customer_loan_application' %}" class="apply-btn">
+            + Apply for a Loan
+        </a>
+    </div>
+
+    <div class="summary-grid">
+
+        <div class="summary-card">
+            <span>Total Loan Applications</span>
+            <h2>{{ applications|length }}</h2>
+        </div>
+
+        <div class="summary-card">
+            <span>KYC Verification</span>
+            <h2>{{ kyc_record.status|default:"Pending" }}</h2>
+        </div>
+
+        <div class="summary-card">
+            <span>Document Verification</span>
+            <h2>{{ document_record.status|default:"Pending" }}</h2>
+        </div>
+
+    </div>
+
+    <section class="section">
+        <h2>Verification Overview</h2>
+
+        <div class="status-grid">
+
+            <div class="status-item">
+                <span>KYC Verification</span>
+                <strong>{{ kyc_record.status|default:"Pending" }}</strong>
+            </div>
+
+            <div class="status-item">
+                <span>Document Review</span>
+                <strong>{{ document_record.status|default:"Pending" }}</strong>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>My Loan Applications</h2>
+
+        {% if applications %}
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Application ID</th>
+                            <th>Loan Type</th>
+                            <th>Loan Amount</th>
+                            <th>Application Date</th>
+                            <th>Application Status</th>
+                            <th>Disbursal Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for application in applications %}
+                            <tr>
+                                <td>{{ application.application_id }}</td>
+                                <td>{{ application.loan_type }}</td>
+                                <td>₹{{ application.loan_amount }}</td>
+                                <td>{{ application.created_at|date:"d M Y" }}</td>
+
+                                <td>
+                                    {% if application.disbursal.decision == "Approved" %}
+                                        <span class="status approved">Approved</span>
+                                    {% elif application.disbursal.decision == "Rejected" %}
+                                        <span class="status rejected">Rejected</span>
+                                    {% else %}
+                                        <span class="status">Processing</span>
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    {% if application.disbursal.disbursal_status == "Disbursed" %}
+                                        <span class="status approved">Disbursed</span>
+                                    {% elif application.disbursal.disbursal_status == "Ready" %}
+                                        <span class="status approved">Ready</span>
+                                    {% else %}
+                                        <span class="status">Not Ready</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="empty">
+                <p>You haven't submitted any loan applications yet.</p>
+                <a href="{% url 'customer_loan_application' %}" class="apply-btn">
+                    Apply for Your First Loan
+                </a>
+            </div>
+        {% endif %}
+    </section>
+
+</main>
+
+<footer>
+    Banking & Financial Management System | Customer Portal
+</footer>
+
+</body>
+</html>

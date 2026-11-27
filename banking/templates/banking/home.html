@@ -1,0 +1,444 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BFMS | Banking & Financial Management System</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * { box-sizing: border-box; }
+
+        :root {
+            --navy: #142c43;
+            --navy-light: #203d57;
+            --gold: #b28b50;
+            --gold-light: #d4b77e;
+            --ivory: #f8f6f1;
+            --white: #ffffff;
+            --text: #263849;
+            --muted: #718091;
+            --border: #e9e4da;
+        }
+
+        body {
+            margin: 0;
+            font-family: "DM Sans", Arial, sans-serif;
+            background: var(--ivory);
+            color: var(--text);
+        }
+
+        a { text-decoration: none; }
+
+        nav {
+            min-height: 82px;
+            padding: 0 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .brand {
+            color: var(--navy);
+            font-size: 27px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+        }
+
+        .brand span { color: var(--gold); }
+
+        .brand-caption {
+            display: block;
+            margin-top: 3px;
+            color: var(--muted);
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        .nav-links a {
+            display: inline-block;
+            padding: 12px 22px;
+            color: white;
+            background: var(--navy);
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.2s ease;
+        }
+
+        .nav-links a:hover { background: var(--navy-light); }
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            padding: 105px 10% 110px;
+            background:
+                radial-gradient(circle at 90% 20%, rgba(178,139,80,0.12), transparent 30%),
+                linear-gradient(115deg, #f3f0e8 0%, #fbfaf7 65%, #f0eee8 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 740px;
+        }
+
+        .eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--gold);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+        }
+
+        .eyebrow::before {
+            content: "";
+            width: 34px;
+            height: 1px;
+            background: var(--gold);
+        }
+
+        h1 {
+            max-width: 720px;
+            margin: 27px 0 22px;
+            color: var(--navy);
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: clamp(42px, 5.3vw, 66px);
+            font-weight: 600;
+            line-height: 1.15;
+        }
+
+        h1 span { color: var(--gold); }
+
+        .intro {
+            max-width: 590px;
+            margin: 0;
+            color: #687887;
+            font-size: 15px;
+            line-height: 1.9;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 13px;
+            margin-top: 32px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 14px 23px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.2s ease;
+        }
+
+        .button-primary {
+            color: white;
+            background: var(--navy);
+        }
+
+        .button-primary:hover {
+            background: var(--navy-light);
+            transform: translateY(-2px);
+        }
+
+        .hero-note {
+            margin-top: 42px;
+            padding-top: 20px;
+            border-top: 1px solid #dedbd3;
+            color: #89939c;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        .departments {
+            padding: 85px 8% 95px;
+            background: #ffffff;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 43px;
+        }
+
+        .section-label {
+            color: var(--gold);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 3px;
+        }
+
+        .section-heading h2 {
+            margin: 13px 0 10px;
+            color: var(--navy);
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: 36px;
+            font-weight: 600;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 19px;
+            max-width: 1250px;
+            margin: 0 auto;
+        }
+
+        .card {
+            position: relative;
+            min-height: 205px;
+            padding: 28px 23px;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 28px rgba(20,44,67,0.08);
+        }
+
+        .card-number {
+            color: var(--gold);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .card h3 {
+            margin: 25px 0 11px;
+            color: var(--navy);
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: 19px;
+            font-weight: 600;
+        }
+
+        .card p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .card-line {
+            width: 35px;
+            height: 2px;
+            margin-top: 23px;
+            background: var(--gold-light);
+        }
+
+        .information {
+            padding: 42px 8%;
+            background: var(--navy);
+            color: white;
+            text-align: center;
+        }
+
+        .information h2 {
+            margin: 0 0 10px;
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: 25px;
+            font-weight: 500;
+        }
+
+        .information p {
+            margin: 0;
+            color: #c5d0d9;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 23px 8%;
+            background: #102438;
+            color: #b9c5cf;
+            font-size: 11px;
+        }
+
+        footer strong {
+            color: var(--gold-light);
+            font-weight: 600;
+        }
+
+        @media (max-width: 950px) {
+            .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .hero { padding: 85px 8%; }
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                padding: 18px 5%;
+                flex-wrap: wrap;
+                gap: 16px;
+            }
+
+            .brand { font-size: 23px; }
+
+            .hero { padding: 70px 7%; }
+
+            h1 { font-size: 41px; }
+
+            .intro { font-size: 14px; }
+
+            .hero-actions { flex-direction: column; }
+
+            .button { text-align: center; }
+
+            .departments { padding: 65px 7%; }
+
+            .section-heading h2 { font-size: 30px; }
+
+            .cards { grid-template-columns: 1fr; }
+
+            .card { min-height: auto; }
+
+            footer {
+                padding: 22px 7%;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div>
+            <div class="brand">BF<span>MS</span></div>
+            <span class="brand-caption">BANKING & FINANCIAL MANAGEMENT</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="/login/">Sign In</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+
+            <div class="eyebrow">
+                BANKING &amp; FINANCIAL MANAGEMENT SYSTEM
+            </div>
+
+            <h1>
+                Banking operations,<br>
+                managed with <span>clarity.</span>
+            </h1>
+
+            <p class="intro">
+                A unified workspace for customer accounts, credit assessments,
+                loan processing and compliance records. Bringing essential
+                banking operations together in one organised portal.
+            </p>
+
+            <div class="hero-actions">
+                <a class="button button-primary" href="/login/">
+                    Access BFMS Portal &rarr;
+                </a>
+            </div>
+
+            <div class="hero-note">
+                A CONNECTED WORKSPACE FOR BANKING OPERATIONS
+            </div>
+
+        </div>
+    </section>
+
+    <section class="departments">
+
+        <div class="section-heading">
+            <div class="section-label">OUR SERVICES</div>
+            <h2>Our Departments</h2>
+            <p>
+                Essential banking operations, organised into dedicated departments.
+            </p>
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+                <div class="card-number">01 / ACCOUNTS</div>
+                <h3>Retail Accounts</h3>
+                <p>
+                    Manage customer profiles and account records
+                    through an organised workspace.
+                </p>
+                <div class="card-line"></div>
+            </div>
+
+            <div class="card">
+                <div class="card-number">02 / ASSESSMENT</div>
+                <h3>Credit Risk</h3>
+                <p>
+                    Review borrowers and record credit assessments
+                    to support loan decisions.
+                </p>
+                <div class="card-line"></div>
+            </div>
+
+            <div class="card">
+                <div class="card-number">03 / PROCESSING</div>
+                <h3>Loan Disbursal</h3>
+                <p>
+                    Track approved loans, workflow progress
+                    and disbursal records.
+                </p>
+                <div class="card-line"></div>
+            </div>
+
+            <div class="card">
+                <div class="card-number">04 / VERIFICATION</div>
+                <h3>Compliance</h3>
+                <p>
+                    Maintain customer KYC checks and
+                    document verification records.
+                </p>
+                <div class="card-line"></div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="information">
+        <h2>One organised banking workspace.</h2>
+        <p>
+            Connecting customer information, credit assessment,
+            loan processing and compliance workflows.
+        </p>
+    </section>
+
+    <footer>
+        <div>
+            BFMS — Banking &amp; Financial Management System
+        </div>
+
+        <div>
+            Academic Project by <strong>Manya S</strong>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,263 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KYC Verification | BFMS</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f7f5f0;
+            color: #142c43;
+            font-size: 16px;
+        }
+
+        .topbar {
+            height: 72px;
+            background: #142c43;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5%;
+        }
+
+        .brand {
+            color: white;
+            font-size: 24px;
+            font-weight: 700;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #d7c6a3;
+        }
+
+        .page-container {
+            width: 94%;
+            max-width: 1500px;
+            margin: 30px auto;
+        }
+
+        .page-heading {
+            margin-bottom: 22px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #647384;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        .table-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px 28px;
+            box-shadow: 0 3px 14px rgba(20, 44, 67, 0.045);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            color: #526373;
+            font-size: 16px;
+            font-weight: 700;
+            padding: 16px 13px;
+            border-bottom: 1px solid #e6e9ec;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 16px 13px;
+            font-size: 15px;
+            color: #455667;
+            border-bottom: 1px solid #edf0f2;
+            vertical-align: middle;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .customer-name {
+            color: #142c43;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .edit-btn {
+            display: inline-block;
+            background: #142c43;
+            color: white;
+            text-decoration: none;
+            padding: 9px 17px;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .edit-btn:hover {
+            background: #345e7b;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 24px;
+            color: #647384;
+            font-size: 15px;
+        }
+
+        .note {
+            margin-top: 17px;
+            color: #647384;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 800px) {
+            .topbar {
+                padding: 0 4%;
+            }
+
+            .nav-links {
+                gap: 14px;
+            }
+
+            .nav-links a {
+                font-size: 13px;
+            }
+
+            .table-card {
+                padding: 18px;
+            }
+
+            table {
+                min-width: 900px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .topbar {
+                height: auto;
+                min-height: 72px;
+                padding: 14px 5%;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                gap: 16px;
+            }
+
+            .page-container {
+                width: 92%;
+                margin: 25px auto;
+            }
+
+            h1 {
+                font-size: 29px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="topbar">
+    <a href="{% url 'home' %}" class="brand">BFMS</a>
+
+    <nav class="nav-links">
+        <a href="{% url 'home' %}">Overview</a>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'compliance' %}">Dashboard</a>
+    </nav>
+</header>
+
+<main class="page-container">
+
+    <div class="page-heading">
+        <h1>KYC Verification</h1>
+        <p class="subtitle">Review and manage customer KYC verification records.</p>
+    </div>
+
+    <section class="table-card">
+        <table>
+            <thead>
+                <tr>
+                    <th>Customer ID</th>
+                    <th>Customer Name</th>
+                    <th>Email</th>
+                    <th>Account Type</th>
+                    <th>KYC Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for customer in customers %}
+                <tr>
+                    <td>{{ customer.customer_id }}</td>
+                    <td class="customer-name">{{ customer.full_name }}</td>
+                    <td>{{ customer.email }}</td>
+                    <td>{{ customer.get_account_type_display }}</td>
+                    <td>{{ customer.kyc_record.get_status_display }}</td>
+                    <td>
+                        <a href="{% url 'kyc_verification_edit' customer.pk %}" class="edit-btn">Update</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="empty-message">No customer records available.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+
+    <p class="note">
+        KYC verification should be marked as Verified only after the customer's identity documents have been checked.
+    </p>
+
+</main>
+
+</body>
+</html>

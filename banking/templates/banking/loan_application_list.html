@@ -1,0 +1,304 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan Applications | BFMS</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: "DM Sans", Arial, sans-serif;
+            background: #f7f5f0;
+            color: #293b4c;
+            font-size: 16px;
+        }
+
+        .topbar {
+            width: 100%;
+            background: #142c43;
+            color: white;
+        }
+
+        .topbar-inner {
+            width: 100%;
+            max-width: 1500px;
+            min-height: 76px;
+            margin: auto;
+            padding: 0 35px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+        }
+
+        .brand {
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: 27px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: white;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav a {
+            color: #e8edf2;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+
+        .nav a:hover { color: white; }
+
+        .page-wrapper {
+            width: 100%;
+            max-width: 1500px;
+            margin: auto;
+            padding: 30px 35px 45px;
+        }
+
+        .container {
+            width: 100%;
+            margin: auto;
+            padding: 30px;
+            background: white;
+            border: 1px solid #e9e6df;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(20, 44, 67, 0.05);
+        }
+
+        h1 {
+            color: #142c43;
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: 34px;
+            font-weight: 600;
+            margin: 0 0 10px;
+        }
+
+        .subtitle {
+            color: #687785;
+            font-size: 16px;
+            line-height: 1.7;
+            margin: 0 0 23px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 12px 18px;
+            background: #142c43;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: 700;
+            transition: background 0.2s ease;
+        }
+
+        .button:hover { background: #254761; }
+
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 1100px;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+
+        th, td {
+            padding: 14px 11px;
+            text-align: left;
+            border-bottom: 1px solid #e9e6df;
+            font-family: "DM Sans", Arial, sans-serif;
+            font-size: 13px;
+            overflow-wrap: anywhere;
+        }
+
+        th {
+            background: #f5f4f0;
+            color: #142c43;
+            font-weight: 700;
+            line-height: 1.5;
+        }
+
+        td {
+            color: #354656;
+            font-weight: 500;
+        }
+
+        tbody tr:hover { background: #faf9f6; }
+
+        th:nth-child(1), td:nth-child(1) { width: 13%; }
+        th:nth-child(2), td:nth-child(2) { width: 13%; }
+        th:nth-child(3), td:nth-child(3) { width: 12%; }
+        th:nth-child(4), td:nth-child(4) { width: 13%; }
+        th:nth-child(5), td:nth-child(5) { width: 13%; }
+        th:nth-child(6), td:nth-child(6) { width: 9%; }
+        th:nth-child(7), td:nth-child(7) { width: 16%; }
+        th:nth-child(8), td:nth-child(8) { width: 11%; }
+
+        .risk {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .Low { background: #e5f2e9; color: #28613d; }
+        .Medium { background: #f8efd9; color: #89651c; }
+        .High { background: #f7e5e3; color: #963d36; }
+        .Pending { background: #e9edf1; color: #475569; }
+
+        .edit-link {
+            display: inline-block;
+            padding: 7px 11px;
+            background: #e9eef3;
+            color: #142c43;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .edit-link:hover { background: #dce5ed; }
+
+        .empty {
+            text-align: center;
+            padding: 28px;
+            color: #687785;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 600px) {
+            .topbar-inner {
+                padding: 18px 20px;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .nav { flex-wrap: wrap; gap: 18px; }
+
+            .page-wrapper { padding: 25px 15px 35px; }
+
+            .container { padding: 22px 17px; }
+
+            h1 { font-size: 29px; }
+
+            .subtitle { font-size: 15px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="topbar-inner">
+        <div class="brand">BFMS</div>
+
+        <nav class="nav">
+            <a href="{% url 'home' %}">Overview</a>
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'credit_risk' %}">Dashboard</a>
+        </nav>
+    </div>
+</header>
+
+<div class="page-wrapper">
+
+    <div class="container">
+
+        <h1>Loan Applications</h1>
+
+        <p class="subtitle">
+            Review customer loan applications and their risk levels.
+        </p>
+
+        <div class="actions">
+            <a href="{% url 'loan_application_add' %}" class="button">
+                + New Loan Application
+            </a>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Application ID</th>
+                        <th>Customer</th>
+                        <th>Loan Type</th>
+                        <th>Loan Amount (₹)</th>
+                        <th>Annual Income (₹)</th>
+                        <th>Credit Score</th>
+                        <th>Risk Level</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for application in applications %}
+                    <tr>
+                        <td>{{ application.application_id }}</td>
+                        <td>{{ application.customer.full_name }}</td>
+                        <td>{{ application.get_loan_type_display }}</td>
+                        <td>₹{{ application.loan_amount|floatformat:2 }}</td>
+                        <td>₹{{ application.annual_income|floatformat:2 }}</td>
+                        <td>{{ application.credit_score }}</td>
+
+                        <td>
+                            <span class="risk {{ application.risk_level }}">
+                                {{ application.get_risk_level_display }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <a href="{% url 'loan_application_edit' application.id %}"
+                               class="edit-link">
+                                Edit
+                            </a>
+                        </td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="8" class="empty">
+                            No loan applications yet. Select "New Loan Application" to begin.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

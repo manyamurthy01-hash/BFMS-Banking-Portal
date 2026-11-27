@@ -1,0 +1,340 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Risk Review | BFMS</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: 'DM Sans', sans-serif;
+            background: #f7f5f0;
+            color: #293b4c;
+        }
+
+        .topbar {
+            min-height: 70px;
+            background: #142c43;
+            padding: 0 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            font-family: 'Playfair Display', serif;
+            color: #ffffff;
+            font-size: 23px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 27px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: #e5ebf0;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover { color: #ffffff; }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            margin: 32px auto;
+            padding: 0 22px;
+        }
+
+        .card {
+            background: #ffffff;
+            padding: 32px;
+            border: 1px solid #e9e7e1;
+            border-radius: 10px;
+            box-shadow: 0 5px 22px rgba(20, 44, 67, 0.05);
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 29px;
+            font-weight: 600;
+            color: #142c43;
+            margin: 0 0 10px;
+        }
+
+        .subtitle {
+            color: #687785;
+            font-size: 14px;
+            line-height: 1.7;
+            margin: 0 0 22px;
+        }
+
+        .info {
+            background: #f5f7f6;
+            border: 1px solid #e5e9e7;
+            padding: 17px 20px;
+            border-radius: 7px;
+            line-height: 1.8;
+            margin: 20px 0 25px;
+            font-size: 13px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 4px 0;
+        }
+
+        .info-label {
+            color: #687785;
+            font-weight: 500;
+        }
+
+        .info-value {
+            color: #142c43;
+            font-weight: 700;
+            text-align: right;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            color: #142c43;
+            font-size: 20px;
+            font-weight: 600;
+            margin: 25px 0 18px;
+        }
+
+        .field { margin-bottom: 19px; }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #293b4c;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 13px;
+            border: 1px solid #d9dfdf;
+            border-radius: 6px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            color: #293b4c;
+            background: #ffffff;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #345e7b;
+            box-shadow: 0 0 0 3px rgba(52, 94, 123, 0.10);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .field small {
+            display: block;
+            margin-top: 7px;
+            font-size: 12px;
+            color: #788590;
+            line-height: 1.5;
+        }
+
+        .errorlist {
+            color: #bd3434;
+            font-size: 12px;
+            padding-left: 18px;
+            margin-top: 7px;
+        }
+
+        .errorlist li { margin-bottom: 4px; }
+
+        .actions {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-top: 26px;
+            padding-top: 20px;
+            border-top: 1px solid #e8e7e2;
+        }
+
+        .save {
+            background: #142c43;
+            color: #ffffff;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            transition: background 0.2s ease;
+        }
+
+        .save:hover { background: #345e7b; }
+
+        .cancel {
+            color: #687785;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .cancel:hover { color: #142c43; }
+
+        @media (max-width: 600px) {
+            .topbar { padding: 17px 5%; }
+            .nav-links { gap: 15px; }
+
+            .container {
+                margin: 25px auto;
+                padding: 0 15px;
+            }
+
+            .card { padding: 23px; }
+            h1 { font-size: 25px; }
+
+            .info-row {
+                flex-direction: column;
+                gap: 0;
+                padding: 7px 0;
+            }
+
+            .info-value { text-align: left; }
+
+            .actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .save { width: 100%; }
+            .cancel { text-align: center; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="topbar">
+    <a href="{% url 'home' %}" class="brand">BFMS</a>
+
+    <nav class="nav-links">
+        <a href="{% url 'home' %}">Overview</a>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'credit_risk' %}">Dashboard</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>Update Risk Review</h1>
+
+        <p class="subtitle">
+            Record the review details for this loan application.
+        </p>
+
+        <div class="info">
+
+            <div class="info-row">
+                <span class="info-label">Application ID</span>
+                <span class="info-value">
+                    {{ application.application_id }}
+                </span>
+            </div>
+
+            <div class="info-row">
+                <span class="info-label">Customer</span>
+                <span class="info-value">
+                    {{ application.customer.full_name }}
+                </span>
+            </div>
+
+            <div class="info-row">
+                <span class="info-label">Loan Type</span>
+                <span class="info-value">
+                    {{ application.get_loan_type_display }}
+                </span>
+            </div>
+
+            <div class="info-row">
+                <span class="info-label">Loan Amount</span>
+                <span class="info-value">
+                    ₹{{ application.loan_amount }}
+                </span>
+            </div>
+
+            <div class="info-row">
+                <span class="info-label">Credit Risk Level</span>
+                <span class="info-value">
+                    {{ application.get_risk_level_display }}
+                </span>
+            </div>
+
+        </div>
+
+        <h2 class="section-title">Review Information</h2>
+
+        <form method="post">
+            {% csrf_token %}
+
+            {{ form.non_field_errors }}
+
+            {% for field in form %}
+                <div class="field">
+
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% if field.help_text %}
+                        <small>{{ field.help_text }}</small>
+                    {% endif %}
+
+                    {{ field.errors }}
+
+                </div>
+            {% endfor %}
+
+            <div class="actions">
+
+                <button type="submit" class="save">
+                    Save Risk Review
+                </button>
+
+                <a class="cancel" href="{% url 'risk_reviews' %}">
+                    Cancel
+                </a>
+
+            </div>
+        </form>
+
+    </div>
+</div>
+
+</body>
+</html>

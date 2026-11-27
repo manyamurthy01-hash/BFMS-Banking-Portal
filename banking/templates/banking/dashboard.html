@@ -1,0 +1,1079 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Dashboard | BFMS</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        :root {
+            --navy: #142c43;
+            --navy-dark: #102438;
+            --navy-soft: #203f59;
+            --gold: #c6a36b;
+            --gold-light: #e0c58f;
+            --ivory: #f7f5f0;
+            --white: #ffffff;
+            --text: #293b4c;
+            --muted: #82909d;
+            --border: #e9e6df;
+        }
+
+        body {
+            margin: 0;
+            background: var(--ivory);
+            color: var(--text);
+            font-family: "DM Sans", Arial, sans-serif;
+            font-size: 15px;
+        }
+
+        a {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .layout {
+            min-height: 100vh;
+        }
+
+        /* FIXED SIDEBAR */
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 258px;
+            background: var(--navy-dark);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            padding: 28px 20px 24px;
+            overflow-y: auto;
+            z-index: 100;
+        }
+
+        .brand-area {
+            padding: 0 12px 30px;
+            border-bottom: 1px solid #ffffff18;
+            margin-bottom: 27px;
+        }
+
+        .brand {
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            color: white;
+        }
+
+        .brand span {
+            color: var(--gold-light);
+        }
+
+        .brand-caption {
+            display: block;
+            margin-top: 8px;
+            font-size: 11px;
+            color: #aab9c6;
+            letter-spacing: 1.3px;
+            line-height: 1.6;
+        }
+
+        .nav-label {
+            color: #899eaf;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.8px;
+            padding: 0 12px;
+            margin-bottom: 13px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            color: #c5d0da;
+            text-decoration: none;
+            padding: 15px 13px;
+            margin: 4px 0;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all .2s ease;
+            border: 1px solid transparent;
+        }
+
+        .nav-number {
+            font-size: 12px;
+            color: #91a4b3;
+            width: 22px;
+        }
+
+        .nav-link.active {
+            background: #29445b;
+            color: white;
+            border-color: #3b566b;
+            box-shadow: inset 3px 0 var(--gold-light);
+        }
+
+        .nav-link.active .nav-number {
+            color: var(--gold-light);
+        }
+
+        .nav-link:hover {
+            background: #203a50;
+            color: white;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            padding: 20px 12px 0;
+            border-top: 1px solid #ffffff18;
+        }
+
+        .sidebar-bottom p {
+            color: #b5c2cc;
+            font-size: 12px;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        .sidebar-bottom strong {
+            color: var(--gold-light);
+            font-weight: 700;
+        }
+
+        /* MAIN CONTENT */
+
+        .main {
+            margin-left: 258px;
+            min-width: 0;
+        }
+
+        /* TOP BAR */
+
+        .topbar {
+            min-height: 84px;
+            background: white;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 38px;
+            gap: 20px;
+        }
+
+        .topbar-title {
+            color: var(--navy);
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+        .topbar-subtitle {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+        }
+
+        .profile {
+            text-align: right;
+            color: var(--navy);
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .profile span {
+            display: block;
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 400;
+            margin-top: 4px;
+        }
+
+        .logout {
+            background: var(--navy);
+            color: white;
+            border: 1px solid var(--navy);
+            border-radius: 5px;
+            padding: 11px 19px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .logout:hover {
+            background: var(--navy-soft);
+        }
+
+        /* PAGE CONTENT */
+
+        .content {
+            max-width: 1600px;
+            padding: 27px 34px 35px;
+            margin: auto;
+        }
+
+        /* WELCOME BANNER */
+
+        .welcome-banner {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(115deg, #142c43 0%, #203f59 100%);
+            border-radius: 9px;
+            padding: 30px 34px;
+            color: white;
+            margin-bottom: 27px;
+            min-height: 160px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .welcome-banner::before {
+            content: "";
+            position: absolute;
+            width: 270px;
+            height: 270px;
+            border: 1px solid #ffffff13;
+            border-radius: 50%;
+            right: 80px;
+            top: -145px;
+        }
+
+        .welcome-banner::after {
+            content: "";
+            position: absolute;
+            width: 210px;
+            height: 210px;
+            border: 1px solid #ffffff18;
+            border-radius: 50%;
+            right: -35px;
+            bottom: -145px;
+        }
+
+        .welcome-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-label {
+            color: var(--gold-light);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .welcome-banner h1 {
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: 35px;
+            font-weight: 600;
+            margin: 12px 0 9px;
+        }
+
+        .welcome-banner p {
+            color: #d0dbe3;
+            font-size: 15px;
+            margin: 0;
+            line-height: 1.7;
+        }
+
+        .welcome-side {
+            position: relative;
+            z-index: 1;
+            border-left: 1px solid #ffffff30;
+            padding-left: 27px;
+            min-width: 175px;
+        }
+
+        .welcome-side small {
+            display: block;
+            color: #bdcbd6;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            margin-bottom: 9px;
+        }
+
+        .welcome-side strong {
+            display: block;
+            font-family: "Playfair Display", Georgia, serif;
+            color: var(--gold-light);
+            font-size: 22px;
+            font-weight: 500;
+        }
+
+        .welcome-side span {
+            display: block;
+            color: #d0dbe3;
+            font-size: 12px;
+            margin-top: 7px;
+        }
+
+        /* SECTION HEADINGS */
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 0 0 15px;
+            gap: 12px;
+        }
+
+        .section-heading h2 {
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: 25px;
+            font-weight: 600;
+            color: var(--navy);
+            margin: 0;
+        }
+
+        .section-heading span {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* STAT CARDS */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            padding: 19px 18px;
+            min-height: 135px;
+            position: relative;
+            transition: transform .2s, box-shadow .2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 9px 22px #142c430c;
+        }
+
+        .stat-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .stat-label {
+            color: #6e7e8d;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .stat-mark {
+            height: 33px;
+            width: 33px;
+            border-radius: 7px;
+            display: grid;
+            place-items: center;
+            font-size: 13px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .mark-gold {
+            color: #9a7135;
+            background: #f7f0e3;
+        }
+
+        .mark-blue {
+            color: #3b6688;
+            background: #eaf1f6;
+        }
+
+        .mark-green {
+            color: #39745b;
+            background: #eaf4ee;
+        }
+
+        .mark-purple {
+            color: #74608c;
+            background: #f1edf6;
+        }
+
+        .stat-value {
+            color: var(--navy);
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: 37px;
+            font-weight: 600;
+            margin-top: 11px;
+        }
+
+        .stat-note {
+            color: #82909d;
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        /* DEPARTMENT SECTION */
+
+        .department-section {
+            margin-top: 29px;
+        }
+
+        .departments {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .department {
+            position: relative;
+            display: block;
+            text-decoration: none;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            padding: 21px 23px 19px;
+            color: inherit;
+            overflow: hidden;
+            transition: all .22s ease;
+        }
+
+        .department:hover {
+            transform: translateY(-3px);
+            border-color: var(--gold);
+            box-shadow: 0 10px 25px #142c4310;
+        }
+
+        .department-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .department-number {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 1.4px;
+        }
+
+        .department-symbol {
+            height: 40px;
+            width: 40px;
+            border-radius: 8px;
+            display: grid;
+            place-items: center;
+            color: var(--navy);
+            background: #f3f0e9;
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: 18px;
+        }
+
+        .department h3 {
+            color: var(--navy);
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: 23px;
+            font-weight: 600;
+            margin: 13px 0 7px;
+        }
+
+        .department p {
+            color: #7d8995;
+            font-size: 14px;
+            line-height: 1.7;
+            margin: 0;
+            max-width: 450px;
+        }
+
+        .department-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 17px;
+            padding-top: 12px;
+            border-top: 1px solid #f0ede7;
+            gap: 10px;
+        }
+
+        .department-category {
+            color: #8995a0;
+            font-size: 11px;
+            letter-spacing: .8px;
+        }
+
+        .open-label {
+            color: #345e7b;
+            font-size: 13px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .department:hover .open-label {
+            color: #a17a42;
+        }
+
+        /* RECENT ACTIVITY */
+
+        .activity-section {
+            margin-top: 29px;
+        }
+
+        .activity {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            padding: 19px 22px;
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .activity-indicator {
+            flex-shrink: 0;
+            height: 38px;
+            width: 38px;
+            display: grid;
+            place-items: center;
+            border-radius: 7px;
+            background: #f7f0e3;
+            color: #9a7135;
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .activity h3 {
+            margin: 1px 0 6px;
+            color: var(--navy);
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .activity p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            border-top: 1px solid var(--border);
+            margin-top: 27px;
+            padding-top: 15px;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            color: #8995a0;
+            font-size: 11px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1150px) {
+            .sidebar {
+                width: 225px;
+            }
+
+            .main {
+                margin-left: 225px;
+            }
+
+            .content {
+                padding: 25px 23px 32px;
+            }
+
+            .topbar {
+                padding: 15px 23px;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 760px) {
+            .layout {
+                min-height: 100vh;
+            }
+
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+                min-height: 0;
+                padding: 19px;
+                overflow: visible;
+            }
+
+            .brand-area {
+                padding-bottom: 17px;
+                margin-bottom: 17px;
+            }
+
+            .nav-link {
+                display: inline-flex;
+                padding: 11px;
+                margin: 3px 2px;
+                font-size: 13px;
+            }
+
+            .nav-label {
+                margin-bottom: 8px;
+            }
+
+            .sidebar-bottom {
+                display: none;
+            }
+
+            .main {
+                margin-left: 0;
+            }
+
+            .topbar {
+                min-height: 75px;
+                padding: 15px 20px;
+                flex-wrap: wrap;
+            }
+
+            .topbar-right {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .content {
+                padding: 22px 17px;
+            }
+
+            .welcome-banner {
+                padding: 25px 22px;
+            }
+
+            .welcome-banner h1 {
+                font-size: 29px;
+            }
+
+            .welcome-banner p {
+                font-size: 14px;
+            }
+
+            .welcome-side {
+                display: none;
+            }
+
+            .departments {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 430px) {
+            .stats {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+
+            .stat-card {
+                padding: 14px;
+                min-height: 130px;
+            }
+
+            .stat-value {
+                font-size: 30px;
+            }
+
+            .stat-label {
+                font-size: 12px;
+            }
+
+            .section-heading h2 {
+                font-size: 21px;
+            }
+
+            .section-heading span {
+                font-size: 11px;
+            }
+
+            .department {
+                padding: 19px;
+            }
+
+            .department h3 {
+                font-size: 21px;
+            }
+
+            .department p {
+                font-size: 13px;
+            }
+
+            .footer {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand-area">
+            <div class="brand">BF<span>MS</span></div>
+            <span class="brand-caption">
+                BANKING &amp; FINANCIAL MANAGEMENT
+            </span>
+        </div>
+
+        <div class="nav-label">MAIN WORKSPACE</div>
+
+        <a class="nav-link active" href="/dashboard/">
+            <span class="nav-number">01</span>
+            Overview
+        </a>
+
+        <a class="nav-link" href="/accounts/">
+            <span class="nav-number">02</span>
+            Retail Accounts
+        </a>
+
+        <a class="nav-link" href="/credit-risk/">
+            <span class="nav-number">03</span>
+            Credit Risk
+        </a>
+
+        <a class="nav-link" href="/loan-disbursal/">
+            <span class="nav-number">04</span>
+            Loan Disbursal
+        </a>
+
+        <a class="nav-link" href="/compliance/">
+            <span class="nav-number">05</span>
+            Compliance
+        </a>
+
+        <div class="sidebar-bottom">
+            <p>
+                <strong>BFMS STAFF PORTAL</strong><br>
+                Banking operations and administration
+            </p>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main">
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+
+            <div>
+                <div class="topbar-title">Staff Dashboard</div>
+                <div class="topbar-subtitle">
+                    Banking operations workspace
+                </div>
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="profile">
+                    {{ request.user.username }}
+                    <span>Authorised staff account</span>
+                </div>
+
+                <form method="post" action="/logout/">
+                    {% csrf_token %}
+                    <button type="submit" class="logout">
+                        Sign Out
+                    </button>
+                </form>
+
+            </div>
+
+        </header>
+
+
+        <div class="content">
+
+            <!-- WELCOME BANNER -->
+
+            <section class="welcome-banner">
+
+                <div class="welcome-content">
+
+                    <div class="welcome-label">
+                        BANKING OPERATIONS PORTAL
+                    </div>
+
+                    <h1>
+                        Welcome back, {{ request.user.username }}
+                    </h1>
+
+                    <p>
+                        Manage customer accounts, loan assessments and
+                        banking operations from one workspace.
+                    </p>
+
+                </div>
+
+                <div class="welcome-side">
+                    <small>WORKSPACE</small>
+                    <strong>Staff Portal</strong>
+                    <span>Banking Management System</span>
+                </div>
+
+            </section>
+
+
+            <!-- OPERATIONAL SUMMARY -->
+
+            <section>
+
+                <div class="section-heading">
+                    <h2>Operational Summary</h2>
+                    <span>Database Overview</span>
+                </div>
+
+                <div class="stats">
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <div class="stat-label">Retail Accounts</div>
+                            <div class="stat-mark mark-gold">01</div>
+                        </div>
+
+                        <div class="stat-value">{{ total_customers }}</div>
+                        <div class="stat-note">Customer records</div>
+                    </div>
+
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <div class="stat-label">Pending Applications</div>
+                            <div class="stat-mark mark-blue">02</div>
+                        </div>
+
+                        <div class="stat-value">{{ pending_applications }}</div>
+                        <div class="stat-note">Awaiting review</div>
+                    </div>
+
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <div class="stat-label">Approved Loans</div>
+                            <div class="stat-mark mark-green">03</div>
+                        </div>
+
+                        <div class="stat-value">{{ approved_loans }}</div>
+                        <div class="stat-note">Approved applications</div>
+                    </div>
+
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <div class="stat-label">Compliance Reviews</div>
+                            <div class="stat-mark mark-purple">04</div>
+                        </div>
+
+                        <div class="stat-value">{{ compliance_reviews }}</div>
+                        <div class="stat-note">KYC verification records</div>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- DEPARTMENT WORKSPACE -->
+
+            <section class="department-section">
+
+                <div class="section-heading">
+                    <h2>Department Workspace</h2>
+                    <span>04 Departments</span>
+                </div>
+
+                <div class="departments">
+
+                    <a href="/accounts/" class="department">
+
+                        <div class="department-top">
+                            <span class="department-number">
+                                DEPARTMENT 01
+                            </span>
+                            <span class="department-symbol">RA</span>
+                        </div>
+
+                        <h3>Retail Accounts</h3>
+
+                        <p>
+                            Manage customer profiles, account details,
+                            account creation and account status.
+                        </p>
+
+                        <div class="department-bottom">
+                            <span class="department-category">
+                                CUSTOMER MANAGEMENT
+                            </span>
+                            <span class="open-label">
+                                Open department &rarr;
+                            </span>
+                        </div>
+
+                    </a>
+
+
+                    <a href="/credit-risk/" class="department">
+
+                        <div class="department-top">
+                            <span class="department-number">
+                                DEPARTMENT 02
+                            </span>
+                            <span class="department-symbol">CR</span>
+                        </div>
+
+                        <h3>Credit Risk</h3>
+
+                        <p>
+                            Assess borrowers, record risk levels
+                            and review loan eligibility.
+                        </p>
+
+                        <div class="department-bottom">
+                            <span class="department-category">
+                                CREDIT ASSESSMENT
+                            </span>
+                            <span class="open-label">
+                                Open department &rarr;
+                            </span>
+                        </div>
+
+                    </a>
+
+
+                    <a href="/loan-disbursal/" class="department">
+
+                        <div class="department-top">
+                            <span class="department-number">
+                                DEPARTMENT 03
+                            </span>
+                            <span class="department-symbol">LD</span>
+                        </div>
+
+                        <h3>Loan Disbursal</h3>
+
+                        <p>
+                            Review approved applications, manage loan
+                            decisions and maintain disbursal records.
+                        </p>
+
+                        <div class="department-bottom">
+                            <span class="department-category">
+                                LOAN OPERATIONS
+                            </span>
+                            <span class="open-label">
+                                Open department &rarr;
+                            </span>
+                        </div>
+
+                    </a>
+
+
+                    <a href="/compliance/" class="department">
+
+                        <div class="department-top">
+                            <span class="department-number">
+                                DEPARTMENT 04
+                            </span>
+                            <span class="department-symbol">CO</span>
+                        </div>
+
+                        <h3>Compliance</h3>
+
+                        <p>
+                            Track KYC verification, documentation
+                            and customer compliance status.
+                        </p>
+
+                        <div class="department-bottom">
+                            <span class="department-category">
+                                GOVERNANCE
+                            </span>
+                            <span class="open-label">
+                                Open department &rarr;
+                            </span>
+                        </div>
+
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- RECENT ACTIVITY -->
+
+            <section class="activity-section">
+
+                <div class="section-heading">
+                    <h2>Recent Activity</h2>
+                    <span>Workspace Information</span>
+                </div>
+
+                <div class="activity">
+
+                    <div class="activity-indicator">i</div>
+
+                    <div>
+                        <h3>System Overview</h3>
+
+                        <p>
+                            Dashboard figures are calculated from saved
+                            database records. Use the department
+                            workspaces to manage customers, assess
+                            applications, record loan decisions and
+                            maintain compliance information.
+                        </p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+
+            <footer class="footer">
+                <span>BFMS · Banking &amp; Financial Management System</span>
+                <span>Staff Operations Portal</span>
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

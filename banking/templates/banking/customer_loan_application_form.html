@@ -1,0 +1,280 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply for a Loan | BFMS</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'DM Sans', sans-serif;
+            background: #f7f5f0;
+            color: #142c43;
+        }
+
+        header {
+            min-height: 72px;
+            background: #142c43;
+            color: white;
+            padding: 0 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .brand {
+            color: white;
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #d7c6a3;
+        }
+
+        main {
+            max-width: 800px;
+            margin: 38px auto;
+            padding: 0 20px;
+        }
+
+        .form-card {
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 5px 22px rgba(20, 36, 58, 0.07);
+        }
+
+        .eyebrow {
+            color: #a27b3f;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            margin: 10px 0;
+            color: #142c43;
+            font-size: 32px;
+            font-weight: 600;
+        }
+
+        .intro {
+            color: #687386;
+            line-height: 1.6;
+            font-size: 15px;
+            margin-bottom: 25px;
+        }
+
+        .customer-info {
+            background: #f5f7fa;
+            border-left: 3px solid #b18a50;
+            padding: 14px 17px;
+            margin-bottom: 25px;
+            border-radius: 5px;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .customer-info strong {
+            color: #142c43;
+        }
+
+        .field {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 13px;
+            border: 1px solid #d8dee7;
+            border-radius: 6px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 15px;
+            background: white;
+            color: #202b3c;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #a27b3f;
+            box-shadow: 0 0 0 2px rgba(162, 123, 63, 0.12);
+        }
+
+        .help-text {
+            color: #788395;
+            font-size: 13px;
+            margin-top: 6px;
+        }
+
+        .errorlist {
+            color: #b42318;
+            font-size: 13px;
+            padding-left: 20px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 28px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 12px 23px;
+            border-radius: 6px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            background: #142c43;
+            color: white;
+        }
+
+        button:hover {
+            background: #345e7b;
+        }
+
+        .notice {
+            font-size: 13px;
+            color: #788395;
+            line-height: 1.6;
+            margin-top: 22px;
+        }
+
+        @media (max-width: 650px) {
+            header {
+                padding: 15px 5%;
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .nav-links {
+                gap: 18px;
+                flex-wrap: wrap;
+            }
+
+            .nav-links a {
+                font-size: 13px;
+            }
+
+            main {
+                margin: 25px auto;
+            }
+
+            .form-card {
+                padding: 23px;
+            }
+
+            h1 {
+                font-size: 27px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a href="{% url 'home' %}" class="brand">BFMS</a>
+
+    <nav class="nav-links">
+        <a href="{% url 'home' %}">Overview</a>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'customer_dashboard' %}">Dashboard</a>
+    </nav>
+</header>
+
+<main>
+    <section class="form-card">
+
+        <div class="eyebrow">Customer Portal</div>
+        <h1>Apply for a Loan</h1>
+
+        <p class="intro">
+            Complete the details below to submit your loan application.
+            Your application will be reviewed by our banking team.
+        </p>
+
+        <div class="customer-info">
+            <strong>Applicant:</strong> {{ customer.full_name }}<br>
+            <strong>Customer ID:</strong> {{ customer.customer_id }}
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                {{ form.non_field_errors }}
+            {% endif %}
+
+            {% for field in form %}
+                <div class="field">
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% if field.help_text %}
+                        <div class="help-text">{{ field.help_text }}</div>
+                    {% endif %}
+
+                    {{ field.errors }}
+                </div>
+            {% endfor %}
+
+            <div class="actions">
+                <button type="submit">Submit Application</button>
+            </div>
+        </form>
+
+        <p class="notice">
+            By submitting this application, you confirm that the information
+            provided is accurate. Submission does not guarantee loan approval.
+            Your application will remain under review until the required checks
+            are completed.
+        </p>
+
+    </section>
+</main>
+
+</body>
+</html>

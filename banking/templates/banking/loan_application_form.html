@@ -1,0 +1,340 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Loan Application | BFMS</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "DM Sans", Arial, sans-serif;
+            background: #f7f5f0;
+            color: #293b4c;
+            font-size: 16px;
+        }
+
+        /* Top navigation */
+        .topbar {
+            width: 100%;
+            background: #142c43;
+            color: white;
+        }
+
+        .topbar-inner {
+            max-width: 1250px;
+            min-height: 76px;
+            margin: auto;
+            padding: 0 35px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+        }
+
+        .brand {
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: 27px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: white;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav a {
+            color: #e8edf2;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+
+        .nav a:hover {
+            color: white;
+        }
+
+        /* Main content */
+        .page-wrapper {
+            max-width: 1050px;
+            margin: auto;
+            padding: 35px 25px 55px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 22px;
+            color: #345e7b;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 38px;
+            background: white;
+            border: 1px solid #e9e6df;
+            border-radius: 12px;
+            box-shadow: 0 5px 22px rgba(20, 44, 67, 0.06);
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 7px 13px;
+            background: #e9eef3;
+            color: #345e7b;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            margin: 0 0 10px;
+            color: #142c43;
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: 34px;
+            font-weight: 600;
+        }
+
+        .subtitle {
+            color: #687785;
+            font-size: 16px;
+            line-height: 1.7;
+            margin-bottom: 28px;
+        }
+
+        .field {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 9px;
+            color: #293b4c;
+            font-size: 15px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            min-height: 49px;
+            padding: 12px 14px;
+            border: 1px solid #d5dce3;
+            border-radius: 7px;
+            font-family: "DM Sans", Arial, sans-serif;
+            font-size: 15px;
+            color: #293b4c;
+            background: white;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #345e7b;
+            box-shadow: 0 0 0 3px rgba(52, 94, 123, 0.12);
+        }
+
+        .help {
+            display: block;
+            margin-top: 7px;
+            font-size: 13px;
+            color: #687785;
+            line-height: 1.5;
+        }
+
+        .errorlist {
+            color: #b42318;
+            font-size: 13px;
+            margin-top: 7px;
+        }
+
+        ul.errorlist {
+            padding-left: 20px;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 13px 20px;
+            border: none;
+            border-radius: 7px;
+            font-family: "DM Sans", Arial, sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .primary {
+            background: #142c43;
+            color: white;
+        }
+
+        .primary:hover {
+            background: #254761;
+        }
+
+        .secondary {
+            background: #e9eef3;
+            color: #293b4c;
+        }
+
+        .secondary:hover {
+            background: #dce5ed;
+        }
+
+        .note {
+            margin-top: 25px;
+            padding: 15px 17px;
+            background: #f7f5f0;
+            border-left: 4px solid #7890a3;
+            border-radius: 4px;
+            color: #526273;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 600px) {
+            .topbar-inner {
+                padding: 18px 20px;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .nav {
+                flex-wrap: wrap;
+                gap: 18px;
+            }
+
+            .page-wrapper {
+                padding: 25px 15px 40px;
+            }
+
+            .container {
+                padding: 24px 20px;
+            }
+
+            h1 {
+                font-size: 29px;
+            }
+
+            .subtitle {
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="topbar-inner">
+        <div class="brand">BFMS</div>
+
+        <nav class="nav">
+            <a href="{% url 'home' %}">Overview</a>
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+        </nav>
+    </div>
+</header>
+
+<div class="page-wrapper">
+
+    <a href="{% url 'credit_risk' %}" class="back-link">
+        ← Back to Credit Risk
+    </a>
+
+    <div class="container">
+
+        <span class="tag">CREDIT RISK DEPARTMENT</span>
+
+        <h1>New Loan Application</h1>
+
+        <p class="subtitle">
+            Enter the customer's loan details to create an application
+            and generate an initial demonstration risk assessment.
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                {{ form.non_field_errors }}
+            {% endif %}
+
+            {% for field in form %}
+                <div class="field">
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% if field.help_text %}
+                        <span class="help">{{ field.help_text }}</span>
+                    {% endif %}
+
+                    {% for error in field.errors %}
+                        <span class="help" style="color: #b42318;">
+                            {{ error }}
+                        </span>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+
+            <div class="actions">
+                <button type="submit" class="button primary">
+                    Submit Application
+                </button>
+
+                <a href="{% url 'loan_application_list' %}"
+                   class="button secondary">
+                    Cancel
+                </a>
+            </div>
+        </form>
+
+        <div class="note">
+            <strong>Note:</strong> The risk category is generated using
+            simple academic demonstration rules. It is not a real bank
+            loan approval or credit decision.
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
